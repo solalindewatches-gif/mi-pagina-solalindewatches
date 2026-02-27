@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solalinde Watches</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Montserrat', sans-serif;
+background:#0b0f2a;
+color:white;
+}
+
+h1,h2,h3{
+font-family:'Playfair Display', serif;
+}
+
+header{
+text-align:center;
+padding:60px 20px;
+}
+
+.logo{
+font-size:40px;
+color:gold;
+letter-spacing:3px;
+}
+
+.section{
+padding:50px 20px;
+}
+
+.brands{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.brand{
+background:white;
+color:black;
+padding:20px 40px;
+cursor:pointer;
+border-radius:10px;
+font-weight:600;
+transition:0.3s;
+}
+
+.brand:hover{
+background:gold;
+}
+
+.products{
+display:none;
+background:white;
+color:black;
+padding:40px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+border:1px solid #ddd;
+padding:20px;
+border-radius:10px;
+text-align:center;
+position:relative;
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+.sold{
+position:absolute;
+top:10px;
+left:10px;
+background:red;
+color:white;
+padding:5px 10px;
+font-size:12px;
+}
+
+button{
+padding:10px 20px;
+border:none;
+cursor:pointer;
+border-radius:5px;
+margin-top:10px;
+}
+
+.buy{
+background:green;
+color:white;
+}
+
+.cart-btn{
+position:fixed;
+top:20px;
+right:20px;
+background:gold;
+color:black;
+font-weight:bold;
+}
+
+#cart{
+display:none;
+position:fixed;
+top:0;
+right:0;
+width:350px;
+height:100%;
+background:white;
+color:black;
+padding:20px;
+overflow:auto;
+}
+
+.whatsapp{
+background:#25D366;
+color:white;
+margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SOLALINDE WATCHES</div>
+<p>Elegancia que define tu tiempo</p>
+</header>
+
+<div class="section">
+<h2 style="text-align:center;">Nuestras Marcas</h2>
+<div class="brands">
+<div class="brand" onclick="showBrand('orient')">Orient</div>
+<div class="brand" onclick="showBrand('seiko')">Seiko</div>
+<div class="brand" onclick="showBrand('casio')">Casio</div>
+</div>
+</div>
+
+<div id="orient" class="products">
+<h2>Orient</h2>
+<div class="grid">
+
+<div class="card">
+<img src="https://via.placeholder.com/300x200">
+<h3>Orient Bambino</h3>
+<p>1.500.000 Gs</p>
+<button class="buy" onclick="addToCart('Orient Bambino',1500000)">Agregar al carrito</button>
+</div>
+
+</div>
+</div>
+
+<div id="seiko" class="products">
+<h2>Seiko</h2>
+<div class="grid">
+
+<div class="card">
+<img src="https://via.placeholder.com/300x200">
+<h3>Seiko 5 Automatic</h3>
+<p>2.200.000 Gs</p>
+<button class="buy" onclick="addToCart('Seiko 5 Automatic',2200000)">Agregar al carrito</button>
+</div>
+
+</div>
+</div>
+
+<div id="casio" class="products">
+<h2>Casio</h2>
+<div class="grid">
+
+<div class="card">
+<img src="https://via.placeholder.com/300x200">
+<h3>Casio MTP-1374</h3>
+<p>850.000 Gs</p>
+<button class="buy" onclick="addToCart('Casio MTP-1374',850000)">Agregar al carrito</button>
+</div>
+
+<div class="card">
+<div class="sold">VENDIDO</div>
+<img src="https://via.placeholder.com/300x200">
+<h3>Casio Vintage Gold</h3>
+<p>750.000 Gs</p>
+<p>¿Te interesa este modelo? Solicita su reposición para tenerlo en tu muñeca cuanto antes.</p>
+<button class="whatsapp" onclick="contactSold('Casio Vintage Gold')">Solicitar reposición</button>
+</div>
+
+</div>
+</div>
+
+<button class="cart-btn" onclick="toggleCart()">Carrito</button>
+
+<div id="cart">
+<h2>Tu Carrito</h2>
+<div id="cartItems"></div>
+<h3 id="total"></h3>
+
+<p><strong>Transferencia Bancaria:</strong><br>
+Ueno Bank<br>
+Alias: 6288352<br>
+Cuenta: 6192065223</p>
+
+<button class="whatsapp" onclick="checkout()">Finalizar compra por WhatsApp</button>
+</div>
+
+<div class="section" style="background:white;color:black;text-align:center;">
+<h2>¿Deseas vender tu reloj o entregarlo como parte de pago?</h2>
+<p>Si estás interesado en vender tu reloj o utilizarlo como parte de pago, contáctanos vía WhatsApp. Evaluaremos tu pieza y te ofreceremos una cotización profesional y justa.</p>
+<button class="whatsapp" onclick="sellWatch()">Contactar por WhatsApp</button>
+</div>
+
+<script>
+let cart=[];
+
+function showBrand(id){
+document.querySelectorAll('.products').forEach(p=>p.style.display='none');
+document.getElementById(id).style.display='block';
+}
+
+function addToCart(name,price){
+cart.push({name,price});
+updateCart();
+}
+
+function updateCart(){
+let items="";
+let total=0;
+cart.forEach(item=>{
+items+=`<p>${item.name} - ${item.price.toLocaleString()} Gs</p>`;
+total+=item.price;
+});
+document.getElementById('cartItems').innerHTML=items;
+document.getElementById('total').innerHTML="Total: "+total.toLocaleString()+" Gs";
+}
+
+function toggleCart(){
+let cartDiv=document.getElementById('cart');
+cartDiv.style.display=cartDiv.style.display==='block'?'none':'block';
+}
+
+function checkout(){
+let message="Hola, quiero comprar:%0A";
+cart.forEach(item=>{
+message+=`${item.name} - ${item.price} Gs%0A`;
+});
+let total=cart.reduce((sum,item)=>sum+item.price,0);
+message+="Total: "+total+" Gs";
+window.open("https://wa.me/595994710841?text="+message,"_blank");
+}
+
+function contactSold(model){
+window.open("https://wa.me/595994710841?text=Hola, estoy interesado en la reposición del modelo "+model,"_blank");
+}
+
+function sellWatch(){
+window.open("https://wa.me/595994710841?text=Hola, quiero vender mi reloj o entregarlo como parte de pago.","_blank");
+}
+</script>
+
+</body>
+</html>
